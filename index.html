@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【展氏新解】電池與氧化還原的陰陽極：丹尼爾電池、換極辨析、常見電池與碳氧化數</title>
-  <meta name="description" content="高三化學選修：丹尼爾電池陰陽極與 Cu 棒導電觀念、Zn 改為 Ag 極性反轉與物理電流／化學電子流對照、五大常見電池放電陰陽極總表、一般氧化還原對應陰陽極與甲醇／乙醇共價鍵平均氧化數。">
+  <meta name="description" content="高三化學選修：丹尼爾電池陰陽極與 Cu 棒導電觀念、Zn 改為 Ag 極性反轉與物理電流／化學電子流對照、五大常見電池放電陰陽極總表、一般氧化還原對應陰陽極與甲醇／乙醇共價鍵平均氧化數，以及燃料電池由氫氣發展至甲醇與乙醇的關鍵原因。">
   <meta property="og:title" content="【展氏新解】電池與氧化還原的陰陽極：丹尼爾電池、換極辨析、常見電池與碳氧化數">
-  <meta property="og:description" content="① 丹尼爾電池與陰陽極定義 · ② Zn 換 Ag 反轉與物化名詞 · ③ 五大常見電池陰陽極總表 · ④ 一般氧化還原與醇類平均氧化數">
+  <meta property="og:description" content="① 丹尼爾電池與陰陽極定義 · ② Zn 換 Ag 反轉與物化名詞 · ③ 五大常見電池陰陽極總表 · ④ 一般氧化還原與醇類平均氧化數 · ⑤ H₂→CH₃OH→C₂H₅OH？燃料電池演進">
   <style>
     :root {
       --bg-board: #142c1f;
@@ -21,7 +21,7 @@
       --chalk-yellow: #fde047;   /* 標題、總反應、核心結論 */
       --chalk-cyan: #67e8f9;     /* 專用於：陽極／還原劑／失電子 */
       --chalk-orange: #fdba74;   /* 專用於：陰極／氧化劑／得電子 */
-      --chalk-pink: #f472b6;     /* 專用於：易錯警示／反例 */
+      --chalk-pink: #f472b6;     /* 專用於：易錯警示／反例／實務瓶頸 */
       --chalk-green: #86efac;    /* 專用於：UI 正確／已揭示回饋 */
       --chalk-red: #f87171;      /* 專用於：UI 答錯回饋 */
       --chalk-purple: #c084fc;   /* 專用於：延伸思維專區識別 */
@@ -37,6 +37,9 @@
       --table-th-bg: rgba(255, 255, 255, 0.1);
       --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
       --gold-glow: 0 0 8px rgba(253, 224, 71, 0.55);
+
+      --bridge-bg: rgba(20, 56, 38, 0.62);
+      --bridge-border: rgba(253, 224, 71, 0.65);
 
       --ext-card-bg: #131a2e;
       --ext-card-border: #3b4261;
@@ -75,6 +78,9 @@
       --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       --gold-glow: none;
 
+      --bridge-bg: #fffbeb;
+      --bridge-border: #d97706;
+
       --ext-card-bg: #f5f3ff;
       --ext-card-border: #c7d2fe;
       --ext-title: #4338ca;
@@ -104,7 +110,7 @@
     /* 語意角色樣式 */
     .role-ox { color: var(--chalk-orange); font-weight: 800; }  /* 陰極／氧化劑 */
     .role-red { color: var(--chalk-cyan); font-weight: 800; }   /* 陽極／還原劑 */
-    .role-warn { color: var(--chalk-pink); font-weight: 800; }  /* 易錯警示 */
+    .role-warn { color: var(--chalk-pink); font-weight: 800; }  /* 易錯警示／實務瓶頸 */
 
     .ox-badge {
       display: inline-block;
@@ -484,6 +490,87 @@
       font-weight: 600;
     }
 
+    /* 回扣主線橋接區（位於四欄黑板後、紫色延伸區前） */
+    .bridge-section {
+      background: var(--bridge-bg);
+      border: 2px solid var(--bridge-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bridge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1.5px dashed var(--bridge-border);
+      padding-bottom: 8px;
+    }
+
+    .bridge-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--chalk-yellow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bridge-badge {
+      font-size: 0.76rem;
+      background: var(--highlight-bg);
+      border: 1px solid var(--chalk-yellow);
+      color: var(--chalk-yellow);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 1100px) {
+      .bridge-grid { grid-template-columns: 1fr; }
+    }
+
+    .bridge-card {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--neutral-border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.79rem;
+      line-height: 1.62;
+    }
+
+    .bridge-card.warn-accent {
+      border-left-color: var(--chalk-pink);
+    }
+
+    .bridge-card.key-accent {
+      border-left-color: var(--chalk-yellow);
+    }
+
+    .bridge-card-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--text-main);
+      border-bottom: 1px dashed var(--card-border);
+      padding-bottom: 4px;
+    }
+
     /* 延伸思維專區響應式排版（2x2 格＋全寬 E 區） */
     .ext-grid {
       display: grid;
@@ -667,7 +754,7 @@
         <span class="legend-chip ox">橘色＝陰極／氧化劑（得 e⁻ 還原）</span>
         <span class="legend-chip red">青色＝陽極／還原劑（失 e⁻ 氧化）</span>
         <span class="legend-chip neutral">白灰框＝物理正負極／氧化數</span>
-        <span class="legend-chip warn">粉紅＝易錯警示</span>
+        <span class="legend-chip warn">粉紅＝易錯警示／實務瓶頸</span>
       </div>
     </div>
 
@@ -906,6 +993,99 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- 回扣主線橋接專區（紫色延伸區之前） -->
+    <div class="bridge-section">
+      <div class="bridge-header">
+        <div class="bridge-title">
+          <span>🔄 回到主線：為什麼要從 H₂ 發展到 CH₃OH？再往 C₂H₅OH 發展，跟得失電子數有關嗎？</span>
+        </div>
+        <span class="bridge-badge">燃料電池演進 · H₂ → CH₃OH → C₂H₅OH？</span>
+      </div>
+
+      <div class="bridge-grid">
+
+        <!-- 卡片 1：H₂ -> CH₃OH -->
+        <div class="bridge-card">
+          <div class="bridge-card-title">① 為何從 <span class="role-red">H₂</span> 發展到 <span class="role-red">CH₃OH</span>？（主因是常溫液態）</div>
+          <div>
+            • <b>比「每公克電量」其實 H₂ 最強</b>：1 mol <span class="role-red">H₂</span>（僅 2 g）放 <b>2 mol e⁻</b>（約 <span class="ox-badge">0.99 mol e⁻/g</span>），高於 <span class="role-red">CH₃OH</span>（32 g 放 <b>6 mol e⁻</b>，約 <span class="ox-badge">0.19 mol e⁻/g</span>），且反應快、零排碳。<br>
+            • <b>真正關鍵＝儲運體積</b>：<span class="role-red">H₂</span> 在常溫是氣體、難以壓縮與攜帶；改用<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">常溫液態</span>的 <span class="role-red">CH₃OH</span>，體積能量密度大幅提升（約 <b>4.8 kWh/L</b>，高於 700 bar 儲氫的約 <b>1.4 kWh/L</b>），方便像卡匣一樣直接補給。<br>
+            • <span class="role-warn">代價</span>：<b>6e⁻</b> 轉移步驟較慢、易生 <b>CO 毒化 Pt 觸媒</b>（常搭 Pt-Ru 合金）且可能穿膜滲透，故實際淨效率通常僅約 <b>20%～35%</b>（低於 H₂ PEM 常見的 <b>40%～60%</b>）。
+          </div>
+        </div>
+
+        <!-- 卡片 2：CH₃OH -> C₂H₅OH -->
+        <div class="bridge-card warn-accent">
+          <div class="bridge-card-title">② 是否發展成 <span class="role-red">C₂H₅OH</span>？（12e⁻ 的兩面刃）</div>
+          <div>
+            • <b>誘因（理論 12e⁻ 的好處）</b>：兩者碳平均氧化數皆為 <span class="ox-badge">−2</span>，但 <span class="role-red">C₂H₅OH</span> 含 2 顆碳，1 mol 完全氧化放 <b>12 mol e⁻</b>（約 <span class="ox-badge">0.26 mol e⁻/g</span>，高於甲醇），能量密度更高（約 <b>8.0 kWh/kg、6.3 kWh/L</b>），且<b>毒性較低、可來自生質發酵</b>。<br>
+            • <span class="role-warn">實務門檻＝C–C 鍵極難打斷</span>：想完整拿到 <b>12e⁻</b>，除了步數繁雜，還必須切斷中間的 <span class="cloze role-warn">C–C 單鍵</span>！低溫一般觸媒下常發生<b>不完全氧化</b>：<br>
+            &nbsp;&nbsp;▸ 停在<b>乙醛</b>（<code>CH₃CHO</code>）：只得 <b>2 mol e⁻</b>（僅發揮 1/6）<br>
+            &nbsp;&nbsp;▸ 停在<b>乙酸</b>（<code>CH₃COOH</code>）：只得 <b>4 mol e⁻</b>（僅發揮 1/3）
+          </div>
+        </div>
+
+        <!-- 卡片 3：結論扣回得失電子數 -->
+        <div class="bridge-card key-accent">
+          <div class="bridge-card-title">③ 直接解答：跟「得失電子數目」有關嗎？</div>
+          <div>
+            • <b>H₂ → CH₃OH</b>：<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">不是主因</span>！從 2e⁻ 變成 6e⁻ 反而讓陽極反應變慢；真正驅動力是把氣體換成<b>好儲存、高體積密度的液體</b>。<br>
+            • <b>CH₃OH → C₂H₅OH</b>：<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">高度相關</span>！<b>12e⁻</b> 同時是「想用乙醇」的<b>理論誘因</b>（電量上限高），也是「目前難商轉」的<b>阻力之一</b>——因電子轉移步數多且卡在 <b>C–C 鍵難斷裂</b>，若只氧化到乙酸（4e⁻），每公克實拿電量（約 <span class="ox-badge">0.087 mol e⁻/g</span>）反而<b>不到甲醇的一半</b>！
+          </div>
+          <div class="note-pill" style="margin-top:auto;">
+            🎯 一句話：看理論上限比「每克/每升電量」，看實務難度盯「電子步數與 C–C 鍵」！
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 三燃料核心指標橫向對照（數值為常見理論近似值） -->
+      <div class="eq-scroll">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>比較項目（理論值為近似估算）</th>
+              <th>氫氧燃料電池（<span class="role-red">H₂</span>）</th>
+              <th>直接甲醇燃料電池（<span class="role-red">CH₃OH</span>）</th>
+              <th>直接乙醇燃料電池（<span class="role-red">C₂H₅OH</span>）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>常溫相態與儲運</b></td>
+              <td>氣體（需高壓瓶／低溫槽）</td>
+              <td><b>液體</b>（常溫好攜帶補給）</td>
+              <td><b>液體</b>（低毒、生質來源）</td>
+            </tr>
+            <tr>
+              <td><b>陽極完全氧化失 e⁻（1 mol）</b></td>
+              <td class="chem-nowrap"><span class="role-red">2 mol e⁻</span>（<code>H₂ → 2H⁺</code>）</td>
+              <td class="chem-nowrap"><span class="role-red">6 mol e⁻</span>（C：<span class="ox-badge">−2 → +4</span>）</td>
+              <td class="chem-nowrap"><span class="role-red">12 mol e⁻</span>（C 平均 <span class="ox-badge">−2 → +4</span>）</td>
+            </tr>
+            <tr>
+              <td><b>每公克理論電量（mol e⁻/g）</b></td>
+              <td>約 <span class="ox-badge">0.99</span>（最高）</td>
+              <td>約 <span class="ox-badge">0.19</span></td>
+              <td>完全約 <span class="ox-badge">0.26</span>（若停乙酸僅約 <span class="ox-badge">0.087</span>）</td>
+            </tr>
+            <tr>
+              <td><b>理論電位 E° / 能量密度（約）</b></td>
+              <td>1.23 V · ~1.4 kWh/L（700 bar）</td>
+              <td>1.21 V · ~4.8 kWh/L（~6.1 kWh/kg）</td>
+              <td>1.14 V · ~6.3 kWh/L（~8.0 kWh/kg）</td>
+            </tr>
+            <tr>
+              <td><b>實務最大瓶頸</b></td>
+              <td>儲氫體積、成本與加氫基礎設施</td>
+              <td>CO 中間物毒化 Pt、甲醇穿膜滲透</td>
+              <td><span class="role-warn">C–C 鍵難打斷</span>、易停在乙醛/乙酸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- 延伸思維專區 -->
