@@ -4,24 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【展氏新解】電池與氧化還原的陰陽極：丹尼爾電池、換極辨析、常見電池與碳氧化數</title>
-  <meta name="description" content="高三化學選修：丹尼爾電池陰陽極與 Cu 棒導電觀念、Zn 改為 Ag 極性反轉與物理電流／化學電子流對照、六大常見電池放電陰陽極總表、一般氧化還原對應陰陽極與甲醇／乙醇共價鍵平均氧化數。">
+  <meta name="description" content="高三化學選修：丹尼爾電池陰陽極與 Cu 棒導電觀念、Zn 改為 Ag 極性反轉與物理電流／化學電子流對照、五大常見電池放電陰陽極總表、一般氧化還原對應陰陽極與甲醇／乙醇共價鍵平均氧化數。">
   <meta property="og:title" content="【展氏新解】電池與氧化還原的陰陽極：丹尼爾電池、換極辨析、常見電池與碳氧化數">
-  <meta property="og:description" content="① 丹尼爾電池與陰陽極定義 · ② Zn 換 Ag 反轉與物化名詞 · ③ 六大常見電池陰陽極總表 · ④ 一般氧化還原與醇類平均氧化數">
+  <meta property="og:description" content="① 丹尼爾電池與陰陽極定義 · ② Zn 換 Ag 反轉與物化名詞 · ③ 五大常見電池陰陽極總表 · ④ 一般氧化還原與醇類平均氧化數">
   <style>
     :root {
       --bg-board: #142c1f;
       --board-frame: #3d2314;
       --card-bg: rgba(255, 255, 255, 0.06);
       --card-border: rgba(255, 255, 255, 0.16);
+      --neutral-border: #64748b;
       --text-main: #f1f5f9;
       --text-sub: #cbd5e1;
-      --chalk-yellow: #fde047;
-      --chalk-cyan: #67e8f9;
-      --chalk-orange: #fdba74;
-      --chalk-green: #86efac;
-      --chalk-red: #f87171;
-      --chalk-pink: #f472b6;
-      --chalk-purple: #c084fc;
+
+      /* 嚴格語意配色（一色一義） */
+      --chalk-yellow: #fde047;   /* 標題、總反應、核心結論 */
+      --chalk-cyan: #67e8f9;     /* 專用於：陽極／還原劑／失電子 */
+      --chalk-orange: #fdba74;   /* 專用於：陰極／氧化劑／得電子 */
+      --chalk-pink: #f472b6;     /* 專用於：易錯警示／反例 */
+      --chalk-green: #86efac;    /* 專用於：UI 正確／已揭示回饋 */
+      --chalk-red: #f87171;      /* 專用於：UI 答錯回饋 */
+      --chalk-purple: #c084fc;   /* 專用於：延伸思維專區識別 */
+
+      --ox-badge-bg: rgba(255, 255, 255, 0.09);
+      --ox-badge-border: rgba(255, 255, 255, 0.3);
+      --phys-pill-bg: rgba(255, 255, 255, 0.07);
+
       --highlight-bg: rgba(253, 224, 71, 0.18);
       --section-box-bg: rgba(0, 0, 0, 0.22);
       --reaction-bg: rgba(0, 0, 0, 0.35);
@@ -43,15 +51,22 @@
       --board-frame: #94a3b8;
       --card-bg: #f8fafc;
       --card-border: #cbd5e1;
+      --neutral-border: #64748b;
       --text-main: #0f172a;
       --text-sub: #334155;
+
       --chalk-yellow: #92400e;
-      --chalk-cyan: #0284c7;
+      --chalk-cyan: #0369a1;
       --chalk-orange: #c2410c;
+      --chalk-pink: #be185d;
       --chalk-green: #15803d;
       --chalk-red: #b91c1c;
-      --chalk-pink: #be185d;
-      --chalk-purple: #7e22ce;
+      --chalk-purple: #6d28d9;
+
+      --ox-badge-bg: #e2e8f0;
+      --ox-badge-border: #64748b;
+      --phys-pill-bg: #ffffff;
+
       --highlight-bg: #fef3c7;
       --section-box-bg: #f1f5f9;
       --reaction-bg: #e2e8f0;
@@ -86,20 +101,42 @@
 
     body.theme-paper { background-color: #e2e8f0; }
 
+    /* 語意角色樣式 */
+    .role-ox { color: var(--chalk-orange); font-weight: 800; }  /* 陰極／氧化劑 */
+    .role-red { color: var(--chalk-cyan); font-weight: 800; }   /* 陽極／還原劑 */
+    .role-warn { color: var(--chalk-pink); font-weight: 800; }  /* 易錯警示 */
+
+    .ox-badge {
+      display: inline-block;
+      background: var(--ox-badge-bg);
+      border: 1px solid var(--ox-badge-border);
+      color: var(--text-main);
+      border-radius: 4px;
+      padding: 0 5px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .phys-pill {
+      display: inline-block;
+      background: var(--phys-pill-bg);
+      border: 1px solid var(--neutral-border);
+      color: var(--text-main);
+      border-radius: 4px;
+      padding: 0 5px;
+      font-weight: 800;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
     .chem-nowrap { white-space: nowrap; }
     .gold-val {
       color: var(--chalk-yellow);
       font-weight: 900;
       text-shadow: var(--gold-glow);
       white-space: nowrap;
-    }
-
-    .chalk-u {
-      display: inline-block;
-      border-bottom: 1.5px solid currentColor;
-      padding: 0 2px;
-      line-height: 1.2;
-      font-weight: 800;
     }
 
     .board-tag-box {
@@ -203,6 +240,10 @@
       text-align: center;
       border-bottom: 2px dashed var(--card-border);
       padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
     }
 
     .main-title-wrap {
@@ -230,6 +271,29 @@
       font-weight: 700;
       line-height: 1.45;
     }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+
+    .legend-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--neutral-border);
+      background: var(--section-box-bg);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .legend-chip.ox { border-color: var(--chalk-orange); color: var(--chalk-orange); }
+    .legend-chip.red { border-color: var(--chalk-cyan); color: var(--chalk-cyan); }
+    .legend-chip.warn { border-color: var(--chalk-pink); color: var(--chalk-pink); }
+    .legend-chip.neutral { border-color: var(--ox-badge-border); color: var(--text-main); }
 
     /* 4 欄大黑板架構 */
     .board-grid {
@@ -268,30 +332,34 @@
 
     .section-box {
       background: var(--section-box-bg);
-      border-left: 3px solid var(--chalk-yellow);
+      border-left: 3px solid var(--neutral-border);
       padding: 8px;
       border-radius: 5px;
       font-size: 0.8rem;
       line-height: 1.58;
     }
 
+    .section-box.warn-box {
+      border-left-color: var(--chalk-pink);
+    }
+
     .sub-head {
       font-weight: 900;
-      color: #e2e8f0;
+      color: var(--text-main);
       margin-bottom: 4px;
-      font-size: 0.83rem;
-      letter-spacing: 0.3px;
+      font-size: 0.82rem;
+      letter-spacing: 0.2px;
     }
-    body.theme-paper .sub-head { color: #1e293b; }
 
     .reaction-box {
       background: var(--reaction-bg);
       border: 1px solid var(--card-border);
+      border-left: 3px solid var(--neutral-border);
       border-radius: 8px;
       padding: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
       font-size: 0.74rem;
-      line-height: 1.58;
+      line-height: 1.6;
       letter-spacing: -0.2px;
     }
 
@@ -313,13 +381,13 @@
     }
 
     .cell-notation {
-      background: rgba(103, 232, 249, 0.08);
-      border: 1px solid var(--chalk-cyan);
+      background: var(--section-box-bg);
+      border: 1px solid var(--neutral-border);
       border-radius: 6px;
       padding: 6px 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
       font-size: 0.74rem;
-      line-height: 1.58;
+      line-height: 1.6;
     }
 
     .mnemonic-row {
@@ -329,14 +397,15 @@
       font-size: 0.72rem;
     }
     .mnemonic-pill {
-      background: rgba(253, 224, 71, 0.08);
-      border: 1px dashed var(--chalk-yellow);
+      background: var(--section-box-bg);
+      border: 1px dashed var(--neutral-border);
       border-radius: 6px;
       padding: 5px 6px;
       text-align: center;
-      line-height: 1.42;
+      line-height: 1.48;
     }
-    body.theme-paper .mnemonic-pill { background: #fffbeb; }
+    .mnemonic-pill.anode { border-color: var(--chalk-cyan); }
+    .mnemonic-pill.cathode { border-color: var(--chalk-orange); }
 
     .note-pill {
       display: block;
@@ -349,14 +418,6 @@
       line-height: 1.48;
       font-weight: 700;
       margin-top: auto;
-    }
-
-    .note-pill-list {
-      text-align: left;
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
     }
 
     /* 獨立圖檔嵌入容器 */
@@ -398,20 +459,23 @@
     }
     .compare-table th, .compare-table td {
       border: 1px solid var(--card-border);
-      padding: 6px 4px;
+      padding: 7px 4px;
       text-align: center;
       vertical-align: middle;
     }
     .compare-table th {
       background: var(--table-th-bg);
-      color: var(--chalk-yellow);
+      color: var(--text-main);
       font-weight: 900;
       font-size: 0.74rem;
     }
+    .compare-table th.th-ox { color: var(--chalk-orange); }
+    .compare-table th.th-red { color: var(--chalk-cyan); }
     .compare-table td.name-cell {
       text-align: left;
-      padding-left: 6px;
+      padding-left: 7px;
       line-height: 1.38;
+      color: var(--text-main);
     }
     .compare-sub {
       display: block;
@@ -435,6 +499,25 @@
       .ext-grid { grid-template-columns: 1fr; }
     }
 
+    .ext-block {
+      background: var(--ext-inner-box);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ext-block-title {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      border-bottom: 1px dashed var(--card-border);
+      padding-bottom: 4px;
+    }
+
     /* 迷你表格 */
     .mini-table {
       width: 100%;
@@ -444,21 +527,27 @@
     }
     .mini-table th, .mini-table td {
       border: 1px solid var(--card-border);
-      padding: 4px 5px;
+      padding: 5px 5px;
       text-align: center;
+      vertical-align: middle;
     }
     .mini-table th {
       background: var(--table-th-bg);
-      color: var(--chalk-yellow);
+      color: var(--text-main);
       font-weight: 800;
     }
+    .mini-table th.th-ox { color: var(--chalk-orange); }
+    .mini-table th.th-red { color: var(--chalk-cyan); }
 
-    /* 挖空模式樣式 */
-    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
-    body.cloze-mode .cloze {
-      background: #475569 !important;
+    /* 挖空模式樣式（保留揭示後的原語意色） */
+    .cloze { transition: background-color 0.2s ease, border-color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze:not(.revealed),
+    body.cloze-mode .cloze:not(.revealed) * {
       color: transparent !important;
       text-shadow: none !important;
+    }
+    body.cloze-mode .cloze:not(.revealed) {
+      background: #475569 !important;
       border-radius: 4px;
       padding: 0 4px;
       margin: 0 1px;
@@ -470,11 +559,15 @@
       min-width: 1.5em;
       text-align: center;
     }
-    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode.theme-paper .cloze:not(.revealed) {
+      background: #cbd5e1 !important;
+      border: 1px dashed #475569 !important;
+    }
     body.cloze-mode .cloze.revealed {
       background: var(--highlight-bg) !important;
-      color: inherit !important;
       border: 1.5px solid var(--chalk-green) !important;
+      border-radius: 4px;
+      padding: 0 3px;
       cursor: pointer !important;
     }
 
@@ -510,7 +603,8 @@
       padding: 12px; display: flex; flex-direction: column; gap: 8px;
     }
     body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
-    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #334155; color: #f8fafc; width: fit-content; }
+    body.theme-paper .q-badge { background: #e2e8f0; color: #0f172a; }
     .option-list { display: flex; flex-direction: column; gap: 6px; }
     .opt-btn {
       text-align: left; padding: 8px 12px; border-radius: 6px;
@@ -524,7 +618,7 @@
     body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
     .expl-box {
       margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
-      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+      border-left: 3px solid var(--chalk-yellow); border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.55;
     }
     body.theme-paper .expl-box { background: #f1f5f9; }
     .expl-box.show { display: block; }
@@ -566,7 +660,14 @@
       <div class="main-title-wrap">
         <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
         <h1>電池與氧化還原的陰陽極</h1>
-        <span class="badge-pill">① 丹尼爾電池與陰陽極定義 · ② Zn 改 Ag 反轉與物化極性 · ③ 六大常見電池陰陽極總表 · ④ 一般氧化還原與甲醇／乙醇氧化數</span>
+        <span class="badge-pill">① 丹尼爾電池與陰陽極定義 · ② Zn 改 Ag 反轉與物化極性 · ③ 五大常見電池陰陽極總表 · ④ 一般氧化還原與甲醇／乙醇氧化數</span>
+      </div>
+      <!-- 全頁統一色碼圖例 -->
+      <div class="legend-row">
+        <span class="legend-chip ox">橘色＝陰極／氧化劑（得 e⁻ 還原）</span>
+        <span class="legend-chip red">青色＝陽極／還原劑（失 e⁻ 氧化）</span>
+        <span class="legend-chip neutral">白灰框＝物理正負極／氧化數</span>
+        <span class="legend-chip warn">粉紅＝易錯警示</span>
       </div>
     </div>
 
@@ -582,37 +683,37 @@
 
         <!-- 獨立圖檔 1：丹尼爾電池 -->
         <div class="diagram-slot">
-          <img src="fig1_daniell_cell.png" alt="丹尼爾電池構造示意圖：左側鋅片浸於硫酸鋅溶液，右側銅片浸於硫酸銅溶液，中間以鹽橋連接，放電時電子 2e⁻ 由左側鋅陽極經導線流向右側銅陰極">
+          <img src="fig1_daniell_cell.png.jpeg" alt="丹尼爾電池構造示意圖：左側鋅片浸於硫酸鋅溶液，右側銅片浸於硫酸銅溶液，中間以鹽橋連接，放電時電子 2e⁻ 由左側鋅陽極經導線流向右側銅陰極">
           <div class="diagram-caption">圖 1：丹尼爾電池（e⁻ 由左側 Zn 陽極射向右側 Cu 陰極）</div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
-          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">左右半反應與電子方向</div>
+        <div class="reaction-box">
+          <div class="sub-head" style="color:var(--chalk-yellow);">左右半反應與電子方向</div>
           <div class="eq-scroll">
-            <div><b style="color:var(--chalk-cyan);">左（陽極）</b>：<code>Zn → Zn²⁺ ＋ 2e⁻</code></div>
-            <div><b style="color:var(--chalk-orange);">右（陰極）</b>：<code>2e⁻ ＋ Cu²⁺ → Cu</code></div>
+            <div><span class="role-red">左（陽極）</span>：<code><span class="role-red">Zn</span> → Zn²⁺ ＋ 2e⁻</code></div>
+            <div><span class="role-ox">右（陰極）</span>：<code>2e⁻ ＋ <span class="role-ox">Cu²⁺</span> → Cu</code></div>
             <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
             <div><span class="eq-single-line">總：Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu</span></div>
           </div>
         </div>
 
         <div class="mnemonic-row">
-          <div class="mnemonic-pill">
-            <div style="color:var(--chalk-cyan); font-weight:900;">陽極射出電子</div>
-            <div style="color:var(--chalk-yellow); font-weight:800;"><span class="cloze">還原劑端（Zn）</span></div>
+          <div class="mnemonic-pill anode">
+            <div class="role-red">陽極射出電子</div>
+            <div><span class="cloze role-red">還原劑端（Zn）</span></div>
           </div>
-          <div class="mnemonic-pill">
-            <div style="color:var(--chalk-orange); font-weight:900;">電子射向陰極</div>
-            <div style="color:var(--chalk-yellow); font-weight:800;"><span class="cloze">氧化劑端（Cu²⁺）</span></div>
+          <div class="mnemonic-pill cathode">
+            <div class="role-ox">電子射向陰極</div>
+            <div><span class="cloze role-ox">氧化劑端（Cu²⁺）</span></div>
           </div>
         </div>
 
-        <div class="section-box" style="border-left-color: var(--chalk-pink);">
-          <div class="sub-head" style="color:var(--chalk-pink);">※ 板書星號警示：Cu 棒扮演什麼角色？</div>
+        <div class="section-box warn-box">
+          <div class="sub-head role-warn">※ 板書星號警示：Cu 棒扮演什麼角色？</div>
           <div style="font-size:0.75rem; line-height:1.6;">
             • <b>Cu 棒只負責<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">幫助導電</span></b>！<br>
             • 金屬銅棒本身<b>不會</b>得電子：<code>Cu ＋ 2e⁻ ↛ Cu²⁻</code><br>
-            • 真正獲得電子還原成銅原子的氧化劑，是溶液裡的 <b style="color:var(--chalk-orange);">Cu²⁺</b>！
+            • 真正獲得電子還原成銅原子的氧化劑，是溶液裡的 <span class="role-ox">Cu²⁺</span>！
           </div>
         </div>
 
@@ -634,32 +735,32 @@
 
         <!-- 獨立圖檔 2：銀銅電池 -->
         <div class="diagram-slot">
-          <img src="fig2_ag_cu_cell.png" alt="銀銅電池構造示意圖：左側為正極銀片浸於銀離子溶液，右側為負極銅片浸於銅離子溶液，放電時電子 2e⁻ 由右側銅片經外電路流向左側銀片">
+          <img src="fig2_ag_cu_cell.png.jpeg" alt="銀銅電池構造示意圖：左側為正極銀片浸於銀離子溶液，右側為負極銅片浸於銅離子溶液，放電時電子 2e⁻ 由右側銅片經外電路流向左側銀片">
           <div class="diagram-caption">圖 2：Ag｜Cu 電池（電子流反轉，改由右側 Cu 射向左側 Ag）</div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
-          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">半反應與電極身分對照</div>
+        <div class="reaction-box">
+          <div class="sub-head" style="color:var(--chalk-yellow);">半反應與電極身分對照</div>
           <div class="eq-scroll">
-            <div><b style="color:var(--chalk-orange);">左（Ag）</b>：<code>2Ag⁺ ＋ 2e⁻ → 2Ag</code></div>
-            <div style="font-size:0.71rem; color:var(--text-sub); margin-bottom:3px;">⇒ <span class="cloze" style="color:var(--chalk-orange); font-weight:900;">陰極</span> ＝ 物理上 <span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">正極（＋）</span></div>
-            <div><b style="color:var(--chalk-cyan);">右（Cu）</b>：<code>Cu → Cu²⁺ ＋ 2e⁻</code></div>
-            <div style="font-size:0.71rem; color:var(--text-sub);">⇒ <span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">陽極</span> ＝ 物理上 <span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">負極（－）</span></div>
+            <div><span class="role-ox">左（Ag）</span>：<code>2<span class="role-ox">Ag⁺</span> ＋ 2e⁻ → 2Ag</code></div>
+            <div style="font-size:0.71rem; color:var(--text-sub); margin-bottom:4px;">⇒ <span class="cloze role-ox">陰極</span> ＝ 物理上 <span class="cloze phys-pill">正極（＋）</span></div>
+            <div><span class="role-red">右（Cu）</span>：<code><span class="role-red">Cu</span> → Cu²⁺ ＋ 2e⁻</code></div>
+            <div style="font-size:0.71rem; color:var(--text-sub);">⇒ <span class="cloze role-red">陽極</span> ＝ 物理上 <span class="cloze phys-pill">負極（－）</span></div>
             <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
             <div><span class="eq-single-line">總：Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag (E°＝+0.46 V)</span></div>
           </div>
         </div>
 
-        <div class="section-box" style="border-left-color: var(--chalk-green);">
-          <div class="sub-head" style="color:var(--chalk-green);">物理 vs. 化學流向雙向對照（外電路）</div>
-          <div style="font-size:0.76rem; line-height:1.65;">
-            • <b>物理（電流方向）</b>：<span class="cloze gold-val">正極 → 負極</span>（Ag → Cu）<br>
-            • <b>化學（電子流方向）</b>：<span class="cloze gold-val">陽極 → 陰極</span>（Cu → Ag）
+        <div class="section-box">
+          <div class="sub-head">物理 vs. 化學流向雙向對照（外電路）</div>
+          <div style="font-size:0.75rem; line-height:1.75;">
+            • <b>物理（電流方向）</b>：<span class="cloze phys-pill">正極 → 負極</span>（Ag → Cu）<br>
+            • <b>化學（電子流方向）</b>：<span class="cloze"><span class="role-red">陽極</span> → <span class="role-ox">陰極</span></span>（Cu → Ag）
           </div>
         </div>
 
         <div class="note-pill">
-          ⚡ 誰當陽極不看左右位置，只看「誰較易氧化」：活性 Cu ＞ Ag ⇒ Cu 改當陽極！
+          ⚡ 誰當陽極不看左右位置，只看誰較易氧化：活性 Cu ＞ Ag ⇒ Cu 改當陽極！
         </div>
       </div>
 
@@ -667,84 +768,76 @@
       <div class="col-card">
         <div class="col-title">
           <span>三、常見電池陰陽極</span>
-          <span style="font-size:0.72rem; opacity:0.85;">放電時六大電池對照</span>
+          <span style="font-size:0.72rem; opacity:0.85;">放電時五大電池對照</span>
         </div>
 
         <table class="compare-table">
           <thead>
             <tr>
               <th>電池種類</th>
-              <th>陰極（正極）</th>
-              <th>陽極（負極）</th>
+              <th class="th-ox">陰極（正極）</th>
+              <th class="th-red">陽極（負極）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="name-cell">
-                <b style="color:var(--chalk-pink);">鎳鎘電池</b>
-                <span class="compare-sub" style="color:var(--chalk-red);">⚠️ 已勘正板書筆誤</span>
-              </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">NiO(OH)</span><span class="compare-sub">Ni³⁺ → Ni²⁺</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">Cd</span><span class="compare-sub">金屬鎘</span></td>
-            </tr>
-            <tr>
-              <td class="name-cell">
-                <b style="color:var(--chalk-orange);">鉛酸電池</b>
+                <b>鉛酸電池</b>
                 <span class="compare-sub">鉛蓄電池</span>
               </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">PbO₂</span><span class="compare-sub">Pb⁴⁺ → Pb²⁺</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">Pb</span></td>
+              <td><span class="cloze chem-nowrap role-ox">PbO₂</span><span class="compare-sub">Pb⁴⁺ → Pb²⁺</span></td>
+              <td><span class="cloze chem-nowrap role-red">Pb</span></td>
             </tr>
             <tr>
               <td class="name-cell">
-                <b style="color:var(--chalk-cyan);">乾電池</b>
+                <b>乾電池</b>
                 <span class="compare-sub">碳鋅／鹼性</span>
               </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">MnO₂</span><span class="compare-sub">Mn⁴⁺（碳棒導電）</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">Zn</span><span class="compare-sub">外殼／鋅粉</span></td>
+              <td><span class="cloze chem-nowrap role-ox">MnO₂</span><span class="compare-sub">Mn⁴⁺（碳棒僅導電）</span></td>
+              <td><span class="cloze chem-nowrap role-red">Zn</span><span class="compare-sub">外殼／鋅粉</span></td>
             </tr>
             <tr>
               <td class="name-cell">
-                <b style="color:var(--chalk-purple);">鋰離子電池</b>
+                <b>鋰離子電池</b>
                 <span class="compare-sub">二次電池</span>
               </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">LiCoO₂</span><span class="compare-sub">正式 Li₍₁₋ₓ₎CoO₂</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">LiC₆</span><span class="compare-sub">正式 LiₓC₆</span></td>
+              <td><span class="cloze chem-nowrap role-ox">LiCoO₂</span><span class="compare-sub">正式 Li₍₁₋ₓ₎CoO₂</span></td>
+              <td><span class="cloze chem-nowrap role-red">LiC₆</span><span class="compare-sub">正式 LiₓC₆</span></td>
             </tr>
             <tr>
               <td class="name-cell">
-                <b style="color:var(--chalk-green);">燃料電池</b>
+                <b>燃料電池</b>
                 <span class="compare-sub">H₂／O₂</span>
               </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">O₂</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">H₂</span></td>
+              <td><span class="cloze chem-nowrap role-ox">O₂</span></td>
+              <td><span class="cloze chem-nowrap role-red">H₂</span></td>
             </tr>
             <tr>
               <td class="name-cell">
-                <b style="color:var(--chalk-green);">甲醇燃料電池</b>
+                <b>甲醇燃料電池</b>
                 <span class="compare-sub">DMFC</span>
               </td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:800;">O₂</span></td>
-              <td><span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:800;">CH₃OH</span></td>
+              <td><span class="cloze chem-nowrap role-ox">O₂</span></td>
+              <td><span class="cloze chem-nowrap role-red">CH₃OH</span></td>
             </tr>
           </tbody>
         </table>
 
         <!-- 獨立圖檔 3：乾電池剖面示意 -->
         <div class="diagram-slot">
-          <img src="fig3_dry_cell_mini.png" alt="乾電池簡化剖面圖：中央石墨棒與周圍二氧化錳混合物為正極區，最外層鋅外殼為負極">
+          <img src="fig3_dry_cell_mini.png.jpeg" alt="乾電池簡化剖面圖：中央石墨棒與周圍二氧化錳混合物為正極區，最外層鋅外殼為負極">
           <div class="diagram-caption">圖 3：板書附圖——乾電池剖面（內 MnO₂＋石墨棒、外 Zn 殼）</div>
         </div>
 
-        <div class="section-box" style="border-left-color: var(--chalk-red);">
-          <div class="sub-head" style="color:var(--chalk-red);">※ 鎳鎘電池筆誤勘正</div>
-          <div style="font-size:0.72rem; line-height:1.52;">
-            原黑板誤將兩極對調寫成「陰：`Cd²⁺`／陽：`Ni`」。實際放電時 <b>Cd 較易失電子</b>，故應為 <b>陽極（負極）：Cd</b>、<b>陰極（正極）：NiO(OH)</b>。
+        <div class="section-box warn-box">
+          <div class="sub-head role-warn">※ 乾電池常見陷阱</div>
+          <div style="font-size:0.73rem; line-height:1.55;">
+            中央石墨棒只負責<b>傳導電子</b>，真正於陰極得電子還原的反應物是周圍糊狀物中的 <span class="role-ox">MnO₂</span>。
           </div>
         </div>
 
         <div class="note-pill">
-          📌 速記規律：氧化態高（PbO₂、MnO₂、NiOOH、O₂）在陰極還原；金屬與燃料在陽極氧化！
+          📌 速記規律：氧化態高（PbO₂、MnO₂、O₂）在陰極還原；金屬與燃料在陽極氧化！
         </div>
       </div>
 
@@ -756,40 +849,42 @@
         </div>
 
         <div class="cell-notation">
-          <div><b style="color:var(--chalk-orange);">氧化劑</b>（得電子還原）⇒ 對應 <span class="cloze" style="color:var(--chalk-orange); font-weight:900;">陰極</span></div>
-          <div><b style="color:var(--chalk-cyan);">還原劑</b>（失電子氧化）⇒ 對應 <span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">陽極</span></div>
+          <div><span class="role-ox">氧化劑</span>（得電子還原）⇒ 對應 <span class="cloze role-ox">陰極</span></div>
+          <div><span class="role-red">還原劑</span>（失電子氧化）⇒ 對應 <span class="cloze role-red">陽極</span></div>
         </div>
 
-        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
-          <div class="sub-head" style="color:var(--chalk-cyan);">例 1：CuO ＋ Zn → ZnO ＋ Cu</div>
-          <div style="font-size:0.74rem; line-height:1.55;">
-            • <b style="color:var(--chalk-orange);">CuO</b>（Cu：+2 → 0）：氧化劑 ⇒ <span class="cloze">陰極端</span><br>
-            • <b style="color:var(--chalk-cyan);">Zn</b>（Zn：0 → +2）：還原劑 ⇒ <span class="cloze">陽極端</span>
+        <div class="reaction-box">
+          <div class="sub-head">例 1：<span class="role-ox">CuO</span> ＋ <span class="role-red">Zn</span> → ZnO ＋ Cu</div>
+          <div style="font-size:0.73rem; line-height:1.62;">
+            • <span class="role-ox">CuO</span>（Cu：<span class="ox-badge">+2 → 0</span>）：<span class="role-ox">氧化劑</span> ⇒ <span class="cloze role-ox">陰極端</span><br>
+            • <span class="role-red">Zn</span>（Zn：<span class="ox-badge">0 → +2</span>）：<span class="role-red">還原劑</span> ⇒ <span class="cloze role-red">陽極端</span>
           </div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
-          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">例 2：KMnO₄ ＋ <span class="board-tag-box" style="color:var(--chalk-cyan);">CH₃OH</span> ＋… → CO₂ ＋ H₂O ＋ Mn²⁺</div>
-          <div style="font-size:0.72rem; line-height:1.55;">
-            • <b>CH₃OH</b>：3 條 C–H(−3)＋1 條 C–O(+1) ⇒ C ＝ <span class="cloze gold-val">−2</span><br>
-            • <b>CO₂（O=C=O）</b>：2 條 C＝O(+4) ⇒ C ＝ <b>+4</b>（失 6e⁻）<br>
-            • 結論：<b>CH₃OH</b> 被氧化為還原劑 ⇒ <span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">陽極端</span>
+        <div class="reaction-box">
+          <div class="sub-head">例 2：<span class="role-ox">KMnO₄</span> ＋ <span class="board-tag-box role-red">CH₃OH</span> ＋… → CO₂ ＋ H₂O ＋ Mn²⁺</div>
+          <div style="font-size:0.72rem; line-height:1.65;">
+            • <span class="role-ox">KMnO₄</span>（Mn：<span class="ox-badge">+7 → +2</span>）：<span class="role-ox">氧化劑</span> ⇒ <span class="cloze role-ox">陰極端</span><br>
+            • <span class="role-red">CH₃OH</span>：3 條 C–H(−3)＋1 條 C–O(+1) ⇒ C ＝ <span class="cloze ox-badge">−2</span><br>
+            • CO₂（O=C=O）：2 條 C＝O(+4) ⇒ C ＝ <span class="ox-badge">+4</span>（失 6e⁻）<br>
+            • 結論：<span class="role-red">CH₃OH</span> 被氧化為<span class="role-red">還原劑</span> ⇒ <span class="cloze role-red">陽極端</span>
           </div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-purple);">
-          <div style="color:var(--chalk-purple); font-weight:900; margin-bottom:2px;">例 3：KMnO₄ ＋ C₂H₅OH ＋… → 2CO₂ ＋ H₂O ＋ Mn²⁺</div>
-          <div style="font-size:0.72rem; line-height:1.55;">
-            • 左碳（–CH₃）：3 C–H＋1 C–C ⇒ C ＝ <span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">−3</span><br>
-            • 右碳（–CH₂OH）：2 C–H＋1 C–C＋1 C–O ⇒ C ＝ <span class="cloze" style="color:var(--chalk-green); font-weight:900;">−1</span><br>
-            • <b>C 平均氧化數</b> ＝ <code>(−3 ＋ (−1)) ÷ 2</code> ＝ <span class="cloze gold-val">−2</span><br>
-            • 變為 <b>2CO₂（C：+4）</b> ⇒ 1 mol 乙醇共失 <b>12 mol e⁻</b>
+        <div class="reaction-box">
+          <div class="sub-head">例 3：<span class="role-ox">KMnO₄</span> ＋ <span class="board-tag-box role-red">C₂H₅OH</span> ＋… → 2CO₂ ＋ H₂O ＋ Mn²⁺</div>
+          <div style="font-size:0.72rem; line-height:1.65;">
+            • <span class="role-ox">KMnO₄</span>（Mn：<span class="ox-badge">+7 → +2</span>）：<span class="role-ox">氧化劑</span> ⇒ <span class="cloze role-ox">陰極端</span><br>
+            • 左碳（–CH₃）：3 C–H＋1 C–C ⇒ C ＝ <span class="cloze ox-badge">−3</span><br>
+            • 右碳（–CH₂OH）：2 C–H＋1 C–C＋1 C–O ⇒ C ＝ <span class="cloze ox-badge">−1</span><br>
+            • C 平均氧化數 ＝ <code>(−3 ＋ (−1)) ÷ 2</code> ＝ <span class="cloze ox-badge">−2</span><br>
+            • 變為 2CO₂（C：<span class="ox-badge">+4</span>）⇒ 1 mol <span class="role-red">乙醇</span>共失 <b>12 mol e⁻</b>
           </div>
         </div>
 
         <!-- 獨立圖檔 4：甲醇與乙醇共價鍵氧化數判斷 -->
         <div class="diagram-slot">
-          <img src="fig4_alcohol_ox_state.png" alt="甲醇與乙醇共價鍵氧化數判斷圖：利用電負度判斷共價鍵電子偏向，甲醇碳為 -2；乙醇左碳 -3、右碳 -1，平均氧化數 -2，氧化成二氧化碳皆為 +4">
+          <img src="fig4_alcohol_ox_state.png.jpeg" alt="甲醇與乙醇共價鍵氧化數判斷圖：利用電負度判斷共價鍵電子偏向，甲醇碳為 -2；乙醇左碳 -3、右碳 -1，平均氧化數 -2，氧化成二氧化碳皆為 +4">
           <div class="diagram-caption">圖 4：共價鍵氧化數分配（C–C 同原子算 0；O＞C＞H）</div>
         </div>
 
@@ -804,37 +899,37 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：換極題意陷阱、充放電正負極翻轉、鎳鎘電池完整反應與過錳酸鉀配平</span>
+          <span>🧠 【展氏新解】延伸思維：換極題意陷阱、充放電正負極翻轉、導電載體觀念與過錳酸鉀配平</span>
         </div>
-        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">換極陷阱 · 放電 vs 充電 · 鎳鎘勘正 · 醇類配平 · 總覽表</span>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">換極陷阱 · 放電 vs 充電 · 導電載體 · 醇類配平 · 總覽表</span>
       </div>
 
       <div class="ext-grid">
 
         <!-- 區塊 A -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+        <div class="ext-block">
+          <div class="ext-block-title">
             📌 A. 換極考題隱藏陷阱：「連溶液一起換」才行！
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.55;">
             板書第二欄把左半電池從 <b>Zn｜Zn²⁺</b> 換成 <b>Ag｜Ag⁺</b>，關鍵在於溶液裡<b>必須有 Ag⁺</b> 才能接收電子！
           </p>
-          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.65; margin-top:auto;">
             • 標準還原電位（25°C）：<br>
             &nbsp;&nbsp;<code>Zn²⁺/Zn ＝ −0.76 V</code> ＜ <code>Cu²⁺/Cu ＝ +0.34 V</code> ＜ <code>Ag⁺/Ag ＝ +0.80 V</code><br>
-            • <b>Zn｜Zn²⁺ ‖ Cu²⁺｜Cu</b>：<code>E° ＝ 0.34 − (−0.76) ＝ +1.10 V</code>（Zn 當陽極）<br>
-            • <b>Cu｜Cu²⁺ ‖ Ag⁺｜Ag</b>：<code>E° ＝ 0.80 − 0.34 ＝ +0.46 V</code>（Cu 改當陽極）<br>
-            • ⚠️ 若題目<b>只換金屬片卻把 ZnSO₄ 留在燒杯</b>，因 Cu 無法還原 Zn²⁺，不會發生自發的 Zn 還原反應！
+            • <b>Zn｜Zn²⁺ ‖ Cu²⁺｜Cu</b>：<code>E° ＝ 0.34 − (−0.76) ＝ +1.10 V</code>（<span class="role-red">Zn 當陽極</span>）<br>
+            • <b>Cu｜Cu²⁺ ‖ Ag⁺｜Ag</b>：<code>E° ＝ 0.80 − 0.34 ＝ +0.46 V</code>（<span class="role-red">Cu 改當陽極</span>）<br>
+            • <span class="role-warn">⚠️ 若題目只換金屬片卻把 ZnSO₄ 留在燒杯</span>，因 Cu 無法還原 Zn²⁺，不會發生自發的 Zn 還原反應！
           </div>
         </div>
 
         <!-- 區塊 B -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+        <div class="ext-block">
+          <div class="ext-block-title">
             📌 B. 化學「陰陽極」vs. 物理「正負極」（放電 vs. 充電）
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            陰陽極永遠跟「反應」走；正負極則取決於裝置是<b>發電（電池）</b>還是<b>耗電（充電／電解槽）</b>：
+            陰陽極依「反應類型」決定；正負極則取決於裝置是<b>發電（電池）</b>還是<b>耗電（充電／電解槽）</b>：
           </p>
           <table class="mini-table" style="margin-top:auto;">
             <thead>
@@ -846,138 +941,132 @@
             </thead>
             <tbody>
               <tr>
-                <td><b>陽極（Anode）</b></td>
-                <td><b>氧化・失 e⁻</b> ⇒ <b style="color:var(--chalk-cyan);">負極（－）</b></td>
-                <td><b>氧化・失 e⁻</b> ⇒ <b style="color:var(--chalk-orange);">正極（＋）</b></td>
+                <td><span class="role-red">陽極（Anode）</span></td>
+                <td><b>氧化・失 e⁻</b> ⇒ <span class="phys-pill">負極（－）</span></td>
+                <td><b>氧化・失 e⁻</b> ⇒ <span class="phys-pill">正極（＋）</span></td>
               </tr>
               <tr>
-                <td><b>陰極（Cathode）</b></td>
-                <td><b>還原・得 e⁻</b> ⇒ <b style="color:var(--chalk-orange);">正極（＋）</b></td>
-                <td><b>還原・得 e⁻</b> ⇒ <b style="color:var(--chalk-cyan);">負極（－）</b></td>
+                <td><span class="role-ox">陰極（Cathode）</span></td>
+                <td><b>還原・得 e⁻</b> ⇒ <span class="phys-pill">正極（＋）</span></td>
+                <td><b>還原・得 e⁻</b> ⇒ <span class="phys-pill">負極（－）</span></td>
               </tr>
               <tr>
                 <td><b>外電路電子流</b></td>
-                <td colspan="2">恆由 <b>陽極 → 陰極</b>（與物理電流方向 <b>正 → 負</b> 相反）</td>
+                <td colspan="2">由 <span class="role-red">陽極</span> → <span class="role-ox">陰極</span>（與物理電流 <span class="phys-pill">正 → 負</span> 方向相反）</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <!-- 區塊 C -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-green); font-size:0.88rem;">
-            📌 C. 導電載體觀念與鎳鎘電池（Ni-Cd）完整放電式
+        <div class="ext-block">
+          <div class="ext-block-title">
+            📌 C. 導電載體觀念（只導不反應的電極）
           </div>
-          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
-            • <b>只導不反應的電極</b>：丹尼爾電池的 <b>Cu 棒</b>、乾電池中心的 <b>石墨棒（C）</b>皆只負責傳導電子；真正還原得電子的分別是 <code>Cu²⁺</code> 與 <code>MnO₂</code>。<br>
-            • <b>鎳鎘電池（勘正後完整反應，KOH 鹼性電解液，約 1.2 V）</b>：<br>
-            &nbsp;&nbsp;陽極（負）：<code>Cd ＋ 2OH⁻ → Cd(OH)₂ ＋ 2e⁻</code><br>
-            &nbsp;&nbsp;陰極（正）：<code>2NiO(OH) ＋ 2H₂O ＋ 2e⁻ → 2Ni(OH)₂ ＋ 2OH⁻</code><br>
-            &nbsp;&nbsp;總反應：<code>Cd ＋ 2NiO(OH) ＋ 2H₂O ⇌ Cd(OH)₂ ＋ 2Ni(OH)₂</code><br>
-            • 電位佐證：<code>Cd²⁺/Cd ＝ −0.40 V</code> ＜ <code>Ni²⁺/Ni ＝ −0.26 V</code>，亦符合 Cd 較易氧化。
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            讀電池構造時需分清「傳導電子用的載體」與「真正發生氧化還原的活性物質」：
+          </p>
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.68; margin-top:auto;">
+            • <b>丹尼爾電池</b>：右側 <b>Cu 棒</b>只負責導電；真正得電子還原的氧化劑是溶液中的 <span class="role-ox">Cu²⁺</span>。<br>
+            • <b>乾電池（碳鋅）</b>：中央 <b>石墨棒（C）</b>只負責導電；真正得電子還原的是周圍糊狀物中的 <span class="role-ox">MnO₂</span>。<br>
+            • <b>燃料電池（氫氧／甲醇）</b>：兩側多孔 <b>Pt 電極</b>負責導電並催化降低活化能；真正反應的是 <span class="role-red">H₂／CH₃OH</span>（氧化）與 <span class="role-ox">O₂</span>（還原）。
           </div>
         </div>
 
         <!-- 區塊 D -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem;">
+        <div class="ext-block">
+          <div class="ext-block-title">
             📌 D. 酸性環境 KMnO₄ 氧化甲醇／乙醇完整淨離子式
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            板書例 2 與例 3 的 <code>MnO₄⁻ → Mn²⁺</code> 每 mol 得 <b>5e⁻</b>；搭配兩醇類碳氧化數變化即可秒配係數：
+            板書例 2 與例 3 的 <span class="role-ox">MnO₄⁻</span> → Mn²⁺ 每 mol 得 <b>5e⁻</b>；搭配兩醇類碳氧化數變化即可配出係數：
           </p>
-          <div class="reaction-box" style="padding:7px 8px; font-size:0.72rem; line-height:1.65; margin-top:auto;">
-            • <b>甲醇 CH₃OH</b>（C：−2 → +4，失 <b>6e⁻</b>；最小公倍數 30）：<br>
-            &nbsp;&nbsp;<code>6MnO₄⁻ ＋ 5CH₃OH ＋ 18H⁺ → 6Mn²⁺ ＋ 5CO₂ ＋ 19H₂O</code><br>
-            • <b>乙醇 C₂H₅OH</b>（2 個 C 平均 −2 → +4，共失 <b>12e⁻</b>；公倍數 60）：<br>
-            &nbsp;&nbsp;<code>12MnO₄⁻ ＋ 5C₂H₅OH ＋ 36H⁺ → 12Mn²⁺ ＋ 10CO₂ ＋ 33H₂O</code><br>
-            • 💡 兩者碳的<b>平均氧化數都是 −2</b>，但乙醇含 2 顆碳，故 1 mol 失電子數是甲醇的 <b>2 倍</b>！
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.72rem; line-height:1.68; margin-top:auto;">
+            • <b>甲醇</b>（C：<span class="ox-badge">−2 → +4</span>，失 <b>6e⁻</b>；最小公倍數 30）：<br>
+            &nbsp;&nbsp;<code>6<span class="role-ox">MnO₄⁻</span> ＋ 5<span class="role-red">CH₃OH</span> ＋ 18H⁺ → 6Mn²⁺ ＋ 5CO₂ ＋ 19H₂O</code><br>
+            • <b>乙醇</b>（2 個 C 平均 <span class="ox-badge">−2 → +4</span>，共失 <b>12e⁻</b>；公倍數 60）：<br>
+            &nbsp;&nbsp;<code>12<span class="role-ox">MnO₄⁻</span> ＋ 5<span class="role-red">C₂H₅OH</span> ＋ 36H⁺ → 12Mn²⁺ ＋ 10CO₂ ＋ 33H₂O</code><br>
+            • 兩者碳的<b>平均氧化數皆為 <span class="ox-badge">−2</span></b>，但乙醇含 2 顆碳，故 1 mol 失電子數是甲醇的 <b>2 倍</b>！
           </div>
         </div>
 
         <!-- 區塊 E（全寬） -->
-        <div class="ext-span-full" style="background: var(--ext-inner-box); border: 1px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
-            📌 E. 六大常見電池「放電陰陽極 × 電解質 × 標稱電壓」總速查表
+        <div class="ext-block ext-span-full">
+          <div class="ext-block-title">
+            📌 E. 五大常見電池「放電陰陽極 × 電解質 × 標稱電壓」總速查表
           </div>
-          <table class="mini-table">
-            <thead>
-              <tr>
-                <th>電池名稱</th>
-                <th>類別</th>
-                <th>陰極（正極・還原）</th>
-                <th>陽極（負極・氧化）</th>
-                <th>電解質</th>
-                <th>單組約略電壓</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>鎳鎘電池</b></td>
-                <td>二次電池</td>
-                <td><b>NiO(OH)</b>（Ni³⁺ → Ni²⁺）</td>
-                <td><b>Cd</b></td>
-                <td>KOH(aq)</td>
-                <td>約 <b>1.2 V</b></td>
-              </tr>
-              <tr>
-                <td><b>鉛酸（鉛蓄）電池</b></td>
-                <td>二次電池</td>
-                <td><b>PbO₂</b>（Pb⁴⁺ → Pb²⁺）</td>
-                <td><b>Pb</b></td>
-                <td>稀 H₂SO₄(aq)</td>
-                <td>約 <b>2.0 V</b>／槽</td>
-              </tr>
-              <tr>
-                <td><b>乾電池（碳鋅／鹼性）</b></td>
-                <td>一次電池</td>
-                <td><b>MnO₂</b>（中心碳棒僅導電）</td>
-                <td><b>Zn</b></td>
-                <td>NH₄Cl / KOH</td>
-                <td>約 <b>1.5 V</b></td>
-              </tr>
-              <tr>
-                <td><b>鋰離子電池</b></td>
-                <td>二次電池</td>
-                <td><b>Li₍₁₋ₓ₎CoO₂</b>（板書簡寫 LiCoO₂）</td>
-                <td><b>LiₓC₆</b>（板書簡寫 LiC₆）</td>
-                <td>非水 LiClO₄</td>
-                <td>約 <b>3.6～3.7 V</b></td>
-              </tr>
-              <tr>
-                <td><b>氫氧燃料電池</b></td>
-                <td>燃料電池</td>
-                <td><b>O₂</b>（Pt 觸媒）</td>
-                <td><b>H₂</b>（Pt 觸媒）</td>
-                <td>質子交換膜／KOH</td>
-                <td>E°＝1.23 V，實際 <b>&lt; 1 V</b></td>
-              </tr>
-              <tr>
-                <td><b>甲醇燃料電池</b></td>
-                <td>燃料電池</td>
-                <td><b>O₂</b>（或空氣）</td>
-                <td><b>CH₃OH</b></td>
-                <td>質子交換膜（PEM）</td>
-                <td>實際多 <b>&lt; 1 V</b></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="eq-scroll">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>電池名稱</th>
+                  <th>類別</th>
+                  <th class="th-ox">陰極（正極・還原）</th>
+                  <th class="th-red">陽極（負極・氧化）</th>
+                  <th>電解質</th>
+                  <th>單組約略電壓</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>鉛酸（鉛蓄）電池</b></td>
+                  <td>二次電池</td>
+                  <td><span class="role-ox">PbO₂</span>（Pb⁴⁺ → Pb²⁺）</td>
+                  <td><span class="role-red">Pb</span></td>
+                  <td>稀 H₂SO₄(aq)</td>
+                  <td>約 <b>2.0 V</b>／槽</td>
+                </tr>
+                <tr>
+                  <td><b>乾電池（碳鋅／鹼性）</b></td>
+                  <td>一次電池</td>
+                  <td><span class="role-ox">MnO₂</span>（中心碳棒僅導電）</td>
+                  <td><span class="role-red">Zn</span></td>
+                  <td>NH₄Cl / KOH</td>
+                  <td>約 <b>1.5 V</b></td>
+                </tr>
+                <tr>
+                  <td><b>鋰離子電池</b></td>
+                  <td>二次電池</td>
+                  <td><span class="role-ox">Li₍₁₋ₓ₎CoO₂</span>（簡寫 LiCoO₂）</td>
+                  <td><span class="role-red">LiₓC₆</span>（簡寫 LiC₆）</td>
+                  <td>非水 LiClO₄</td>
+                  <td>約 <b>3.6～3.7 V</b></td>
+                </tr>
+                <tr>
+                  <td><b>氫氧燃料電池</b></td>
+                  <td>燃料電池</td>
+                  <td><span class="role-ox">O₂</span>（Pt 觸媒）</td>
+                  <td><span class="role-red">H₂</span>（Pt 觸媒）</td>
+                  <td>質子交換膜／KOH</td>
+                  <td>E°＝1.23 V，實際多 <b>&lt; 1 V</b></td>
+                </tr>
+                <tr>
+                  <td><b>甲醇燃料電池</b></td>
+                  <td>燃料電池</td>
+                  <td><span class="role-ox">O₂</span>（或空氣）</td>
+                  <td><span class="role-red">CH₃OH</span></td>
+                  <td>質子交換膜（PEM）</td>
+                  <td>實際多 <b>&lt; 1 V</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <div style="font-size:0.73rem; color:var(--text-sub); line-height:1.5;">
-            💡 <b>記憶小提醒</b>：鎳鎘電池具有<b>記憶效應</b>且含重金屬鎘（有毒，須回收）；現代高耗能攜帶裝置多改用無記憶效應且能量密度較高的鋰離子電池。
+            💡 <b>記憶小提醒</b>：寫陰陽極題目時先區分「實際得失電子的活性物質」與「只負責導電的電極載體（如乾電池石墨棒、丹尼爾電池銅棒）」，就不容易誤判。
           </div>
         </div>
 
       </div>
 
       <!-- 展哥講解：終極 SOP -->
-      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+      <div class="ext-block" style="border: 1.5px solid var(--chalk-yellow);">
         <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
           💡 展哥講解：陰陽極判斷 × 氧化還原對應「三步解題 SOP」
         </div>
-        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
-          <b>1. 先找誰氧化、誰還原</b>：失電子／氧化數升高（還原劑）＝<b>陽極</b>；得電子／氧化數降低（氧化劑）＝<b>陰極</b>。金屬電極若只作導線載體（如 Cu 棒、碳棒），不要誤把金屬本體當成反應物！<br>
-          <b>2. 再分「電池放電」還是「充電電解」</b>：放電時<b>陽＝負、陰＝正</b>，電子流恆從陽極射向陰極（與物理電流正→負相反）；如果改換活性更小／電位更高的半電池（例如 Zn 改 Ag），陽極與電子流向會整個翻轉。<br>
-          <b>3. 有機分子立刻畫結構算氧化數</b>：同種原子成鍵記 <b>0</b>（C–C），異種原子依電負度（<b>O＞C＞H</b>）分 −1／+1；多碳先算出個別碳（如乙醇 −3、−1）再取平均（−2），就能穩穩抓出轉移電子數與係數！
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.68; border-left: none;">
+          <b>1. 先找誰氧化、誰還原</b>：失電子／氧化數升高（<span class="role-red">還原劑</span>）＝<span class="role-red">陽極</span>；得電子／氧化數降低（<span class="role-ox">氧化劑</span>）＝<span class="role-ox">陰極</span>。金屬電極若只作導線載體（如 Cu 棒、碳棒），不要誤把電極本體當成反應物！<br>
+          <b>2. 再分「電池放電」還是「充電電解」</b>：放電時 <span class="role-red">陽極</span>＝<span class="phys-pill">負極</span>、<span class="role-ox">陰極</span>＝<span class="phys-pill">正極</span>，電子流由 <span class="role-red">陽極</span> 射向 <span class="role-ox">陰極</span>（與物理電流 <span class="phys-pill">正 → 負</span> 相反）；若換成還原電位更高的半電池（例如 Zn 改 Ag），兩極與電子流向會整個翻轉。<br>
+          <b>3. 有機分子立刻畫結構算氧化數</b>：同種原子成鍵記 <span class="ox-badge">0</span>（C–C），異種原子依電負度（<b>O＞C＞H</b>）分 −1／+1；多碳先算出個別碳（如乙醇 <span class="ox-badge">−3</span>、<span class="ox-badge">−1</span>）再取平均（<span class="ox-badge">−2</span>），就能抓出轉移電子數與係數！
         </div>
       </div>
 
@@ -1017,7 +1106,7 @@
 
   <script>
     (function initPageViews() {
-      const STORAGE_KEY = 'zhan_anode_cathode_redox_views_v1';
+      const STORAGE_KEY = 'zhan_anode_cathode_redox_views_v2';
       const el = document.getElementById('pageViews');
       if (!el) return;
       let count = 1;
@@ -1044,7 +1133,7 @@
           "E. 鹽橋中的陽離子會移向陰極（Cu）半電池，以維持電中性"
         ],
         answer: 2,
-        explanation: "【展氏新解解析】：<br>• 在丹尼爾電池陰極區，<b>Cu 棒只負責幫助導電</b>，金屬銅本身不會接收電子變成 Cu²⁻（<code>Cu ＋ 2e⁻ ↛ Cu²⁻</code>）。<br>• 真正獲得電子還原成銅原子的氧化劑，是溶液中的 <b>Cu²⁺</b>（<code>Cu²⁺ ＋ 2e⁻ → Cu</code>）。故錯誤敘述為 C。"
+        explanation: "【展氏新解解析】：<br>• 在丹尼爾電池陰極區，<b>Cu 棒只負責幫助導電</b>，金屬銅本身不會接收電子變成 Cu²⁻（<code>Cu ＋ 2e⁻ ↛ Cu²⁻</code>）。<br>• 真正獲得電子還原成銅原子的氧化劑，是溶液中的 <span class='role-ox'>Cu²⁺</span>（<code>Cu²⁺ ＋ 2e⁻ → Cu</code>）。故錯誤敘述為 C。"
       },
       {
         id: 2,
@@ -1058,21 +1147,21 @@
           "E. 此電池的標準電動勢為 0.80 ＋ 0.34 ＝ +1.14 V"
         ],
         answer: 0,
-        explanation: "【展氏新解解析】：<br>• 因 Ag⁺/Ag 還原電位較高，<b>Ag⁺ 發生還原</b>（<code>2Ag⁺ ＋ 2e⁻ → 2Ag</code>）⇒ Ag 為<b>陰極（物理上正極）</b>；<b>Cu 發生氧化</b>（<code>Cu → Cu²⁺ ＋ 2e⁻</code>）⇒ Cu 為<b>陽極（物理上負極）</b>，故 <b>A 正確</b>。<br>• B 錯：物理電流由正 → 負（Ag → Cu）。<br>• C 錯：化學電子流由陽 → 陰（Cu → Ag）。<br>• D 錯：銀端為還原反應；E 錯：<code>E° ＝ 0.80 − 0.34 ＝ +0.46 V</code>。故選 A。"
+        explanation: "【展氏新解解析】：<br>• 因 Ag⁺/Ag 還原電位較高，<span class='role-ox'>Ag⁺ 發生還原</span>（<code>2Ag⁺ ＋ 2e⁻ → 2Ag</code>）⇒ Ag 為<span class='role-ox'>陰極</span>（<span class='phys-pill'>物理上正極</span>）；<span class='role-red'>Cu 發生氧化</span>（<code>Cu → Cu²⁺ ＋ 2e⁻</code>）⇒ Cu 為<span class='role-red'>陽極</span>（<span class='phys-pill'>物理上負極</span>），故 <b>A 正確</b>。<br>• B 錯：物理電流由正 → 負（Ag → Cu）。<br>• C 錯：化學電子流由陽 → 陰（Cu → Ag）。<br>• D 錯：銀端為還原反應；E 錯：<code>E° ＝ 0.80 − 0.34 ＝ +0.46 V</code>。故選 A。"
       },
       {
         id: 3,
-        level: "電池總覽：六大常見電池陰陽極辨析（含勘誤）",
+        level: "電池總覽：五大常見電池陰陽極辨析",
         question: "下列常見電池在「放電」時的陰極（正極）與陽極（負極）活性材料配對，何者「錯誤」？",
         options: [
           "A. 鉛酸（鉛蓄）電池：陰極（正極）為 PbO₂、陽極（負極）為 Pb",
           "B. 乾電池：陰極（正極）為 MnO₂、陽極（負極）為 Zn",
           "C. 鋰離子電池：陰極（正極）為 Li₍₁₋ₓ₎CoO₂（簡寫 LiCoO₂）、陽極（負極）為 LiₓC₆（簡寫 LiC₆）",
-          "D. 鎳鎘電池：陰極（正極）為 Cd²⁺、陽極（負極）為金屬 Ni",
-          "E. 直接甲醇燃料電池：陰極（正極）通入 O₂、陽極（負極）通入 CH₃OH"
+          "D. 直接甲醇燃料電池：陰極（正極）通入 CH₃OH、陽極（負極）通入 O₂",
+          "E. 氫氧燃料電池：陰極（正極）通入 O₂、陽極（負極）通入 H₂"
         ],
         answer: 3,
-        explanation: "【展氏新解解析】：<br>• <b>D 寫反了！</b>（也是課堂黑板容易寫錯的筆誤陷阱）在<b>鎳鎘電池（Ni-Cd）</b>放電時，因金屬鎘較易氧化，<b>陽極（負極）應為 Cd</b>（<code>Cd ＋ 2OH⁻ → Cd(OH)₂ ＋ 2e⁻</code>），而<b>陰極（正極）應為 NiO(OH)</b>（<code>2NiO(OH) ＋ 2H₂O ＋ 2e⁻ → 2Ni(OH)₂ ＋ 2OH⁻</code>）。故選 D。"
+        explanation: "【展氏新解解析】：<br>• <b>D 寫反了！</b>在直接甲醇燃料電池（DMFC）放電時，甲醇中碳由 <span class='ox-badge'>−2 → +4</span>（失去電子、氧化），因此 <span class='role-red'>CH₃OH 通入陽極（負極）</span>；<span class='role-ox'>O₂ 則於陰極（正極）獲得電子還原</span>生成水。故選 D。"
       },
       {
         id: 4,
@@ -1086,7 +1175,7 @@
           "E. 反應 ② 中，甲醇（CH₃OH）發生氧化反應作為還原劑，對應陽極端"
         ],
         answer: 4,
-        explanation: "【展氏新解解析】：<br>• <b>反應 ①</b>：Cu 由 +2 → 0（還原），故 CuO 為氧化劑（陰極端）；Zn 由 0 → +2（氧化），故 Zn 為還原劑（陽極端），A、B 皆錯。<br>• <b>反應 ②</b>：Mn 由 +7 → +2（還原），故 KMnO₄ 為氧化劑（陰極端），C 錯；CH₃OH 中的 C 由 <b>−2 → +4</b>（氧化、失去 6e⁻），故 CH₃OH 為還原劑（<b>陽極端</b>），D 錯、<b>E 正確</b>。故選 E。"
+        explanation: "【展氏新解解析】：<br>• <b>反應 ①</b>：Cu 由 +2 → 0（還原），故 <span class='role-ox'>CuO 為氧化劑（陰極端）</span>；Zn 由 0 → +2（氧化），故 <span class='role-red'>Zn 為還原劑（陽極端）</span>，A、B 皆錯。<br>• <b>反應 ②</b>：Mn 由 +7 → +2（還原），故 <span class='role-ox'>KMnO₄ 為氧化劑（陰極端）</span>，C 錯；CH₃OH 中的 C 由 <span class='ox-badge'>−2 → +4</span>（氧化、失去 6e⁻），故 <span class='role-red'>CH₃OH 為還原劑（陽極端）</span>，D 錯、<b>E 正確</b>。故選 E。"
       },
       {
         id: 5,
@@ -1100,7 +1189,7 @@
           "E. 因乙醇比甲醇（CH₃OH）多一個碳原子，故兩者碳的平均氧化數一定不相等"
         ],
         answer: 1,
-        explanation: "【展氏新解解析】：<br>• <b>左碳（–CH₃）</b>：3 條 C–H（得 −3）＋ 1 條 C–C（0）⇒ <b>−3</b>。<br>• <b>右碳（–CH₂OH）</b>：2 條 C–H（得 −2）＋ 1 條 C–C（0）＋ 1 條 C–O（+1）⇒ <b>−1</b>。<br>• <b>平均氧化數</b>：<code>(−3 ＋ (−1)) ÷ 2 ＝ −2</code>（與甲醇 CH₃OH 的碳氧化數相同！）。<br>• 氧化成 2 個 CO₂（C 皆為 +4）：<code>2 × [4 − (−2)] ＝ 12 mol e⁻</code>（或左碳失 7e⁻＋右碳失 5e⁻＝12e⁻）。故選 <b>B</b>。"
+        explanation: "【展氏新解解析】：<br>• <b>左碳（–CH₃）</b>：3 條 C–H（得 −3）＋ 1 條 C–C（0）⇒ <span class='ox-badge'>−3</span>。<br>• <b>右碳（–CH₂OH）</b>：2 條 C–H（得 −2）＋ 1 條 C–C（0）＋ 1 條 C–O（+1）⇒ <span class='ox-badge'>−1</span>。<br>• <b>平均氧化數</b>：<code>(−3 ＋ (−1)) ÷ 2 ＝ −2</code>（與甲醇 CH₃OH 的碳氧化數相同！）。<br>• 氧化成 2 個 CO₂（C 皆為 <span class='ox-badge'>+4</span>）：<code>2 × [4 − (−2)] ＝ 12 mol e⁻</code>（或左碳失 7e⁻＋右碳失 5e⁻＝12e⁻）。故選 <b>B</b>。"
       }
     ];
 
